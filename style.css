@@ -14,3 +14,11 @@ figcaption{font-size:.85rem;color:#666;margin-top:6px}
 .todo{background:#fff3bf;padding:8px 12px;font-size:.9rem}
 footer{border-top:1px solid #ddd;margin-top:56px;padding:18px 0 32px;font-size:.85rem;color:#666}
 @media(max-width:640px){.intro{grid-template-columns:1fr;gap:0}}
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: .25s ease both fadeout; }
+::view-transition-new(root) { animation: .25s ease both fadein; }
+@keyframes fadeout { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  @view-transition { navigation: none; }
+}
